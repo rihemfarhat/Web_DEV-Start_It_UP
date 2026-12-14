@@ -1,93 +1,93 @@
 # Start It Up
 
-Start It Up est une plateforme web dédiée aux startups tunisiennes et aux personnes qui souhaitent rejoindre leur écosystème. Elle rassemble dans une même interface des offres d’emploi, des événements professionnels et des ressources de conseil carrière.
+Start It Up is a web platform for Tunisian startups and people looking to join their ecosystem. It brings job opportunities, professional events, and career guidance together in one place.
 
-Le projet comprend une interface React et une API REST Node.js. L’API stocke les comptes, les offres et les événements dans MongoDB.
+The project includes a React frontend and a Node.js REST API. The API stores user accounts, job listings, and events in MongoDB.
 
-## Pour qui ?
+## Who is it for?
 
-- **Candidats et ingénieurs** qui veulent découvrir des opportunités de carrière dans les startups.
-- **Startups et recruteurs** qui souhaitent présenter des postes et des événements.
-- **Membres de l’écosystème** qui cherchent des conseils et des informations sur les domaines du numérique et de l’innovation.
+- **Candidates and engineers** looking for career opportunities at startups.
+- **Startups and recruiters** who want to share job openings and events.
+- **Ecosystem members** seeking career advice and information about technology and innovation.
 
-## Fonctionnalités
+## Features
 
-### Comptes et accès membre
+### Accounts and member access
 
-- Formulaires d’inscription avec nom, adresse e-mail, mot de passe et biographie facultative.
-- Connexion avec vérification du mot de passe et génération d’un jeton JWT.
-- Stockage des mots de passe sous forme de hash avec `bcrypt`.
-- Accès à une navigation membre après connexion dans l’interface.
+- Sign-up form with name, email address, password, and optional biography.
+- Login with password verification and JWT generation.
+- Password hashing with `bcrypt`.
+- Member navigation displayed after login.
 
-### Offres d’emploi
+### Job opportunities
 
-- Consultation des offres enregistrées dans MongoDB.
-- Affichage des détails et ajout progressif d’offres à la liste.
-- Formulaire de publication d’une offre avec titre et description.
-- Parcours de candidature depuis une offre, avec formulaire de coordonnées et sélection d’un CV.
+- Browse job listings stored in MongoDB.
+- View job details and load additional listings.
+- Create a job listing with a title and description.
+- Start an application from a job listing, with a contact form and CV file selection.
 
-### Événements
+### Events
 
-- Liste d’événements triée par date, avec titre, date, lieu, description et image.
-- Affichage initial de quelques événements, avec option pour en voir davantage.
-- Formulaire de création d’événement.
-- Formulaire d’inscription à un événement dans l’interface.
+- Browse events sorted by date, with a title, date, location, description, and image.
+- View a few events initially, with an option to show more.
+- Create an event through a form.
+- Register for an event through an interface form.
 
-### Découverte et accompagnement
+### Explore and learn
 
-- Accueil présentant les opportunités de l’écosystème startup tunisien.
-- Page « À propos » qui expose la mission de la plateforme et les domaines concernés : développement web, analyse de données, design UI/UX et test logiciel.
-- Conseils pratiques sur le CV, le réseautage, les entretiens, l’organisation d’une recherche d’emploi et l’apprentissage continu.
-- Navigation entre l’accueil, les carrières, les événements, les conseils et la présentation du projet.
+- Home page introducing opportunities in the Tunisian startup ecosystem.
+- About page describing the platform's mission and areas such as web development, data analytics, UI/UX design, and software testing.
+- Career guidance covering resumes, networking, interviews, job-search organization, and continued learning.
+- Navigation between the home, careers, events, career advice, and about pages.
 
-## Technologies
+## Technology stack
 
-| Partie | Technologies |
+| Area | Technologies |
 | --- | --- |
-| Interface | React 18, React Router, Axios, React Icons, CSS |
+| Frontend | React 18, React Router, Axios, React Icons, CSS |
 | API | Node.js, Express |
-| Base de données | MongoDB, Mongoose |
-| Comptes et sécurité des mots de passe | JSON Web Token, bcrypt |
+| Database | MongoDB, Mongoose |
+| Accounts and password security | JSON Web Token, bcrypt |
 
-## Démarrage local
+## Run locally
 
-### Prérequis
+### Prerequisites
 
-- Node.js et npm
-- MongoDB local ou une URI MongoDB accessible
+- Node.js and npm
+- A local MongoDB instance or an accessible MongoDB URI
 
-### 1. Configurer et lancer l’API
+### 1. Configure and start the API
 
 ```bash
 cd backend/BackendStartItUp
 npm install
 ```
 
-Copiez le modèle de configuration vers `.env` et adaptez les valeurs :
+Copy the configuration template to `.env` and update the values:
 
 ```bash
 cp .env.example .env
 ```
 
-Dans PowerShell, la commande équivalente est `Copy-Item .env.example .env`.
+In PowerShell, use `Copy-Item .env.example .env` instead.
 
 ```env
 MONGO_URI=mongodb://127.0.0.1:27017/startup
-JWT_SECRET=remplacez-par-une-cle-secrete-longue
+JWT_SECRET=replace-with-a-long-random-secret
 PORT=5000
 ```
 
-Lancez le serveur en mode développement :
+Start the API in development mode:
 
 ```bash
 npm run dev
 ```
 
-L’API écoute par défaut sur `http://localhost:5000`. Pour un lancement normal, utilisez `npm start`.
+The API listens on `http://localhost:5000` by default. Use `npm start` for a regular start.
 
-### 2. Lancer l’interface React
+### 2. Start the React frontend
 
-Dans un deuxième terminal, à la racine du projet :
+In a second terminal, from the project root:
 
 ```bash
 cd frontend
@@ -95,44 +95,44 @@ npm install
 npm start
 ```
 
-L’application s’ouvre sur `http://localhost:3000`. Le frontend appelle actuellement l’API à `http://localhost:5000`.
+The app opens at `http://localhost:3000`. The frontend currently sends API requests to `http://localhost:5000`.
 
-## API
+## API routes
 
-| Méthode | Route | Description |
+| Method | Route | Description |
 | --- | --- | --- |
-| `POST` | `/api/register` | Inscrire un utilisateur |
-| `POST` | `/api/login` | Vérifier les identifiants et retourner un JWT |
-| `GET` | `/api/posts` | Récupérer les offres |
-| `POST` | `/api/posts` | Créer une offre |
-| `POST` | `/api/posts/apply` | Ajouter une candidature à une offre |
-| `GET` | `/api/events` | Récupérer les événements |
-| `POST` | `/api/events` | Créer un événement |
+| `POST` | `/api/register` | Register a user |
+| `POST` | `/api/login` | Verify credentials and return a JWT |
+| `GET` | `/api/posts` | Retrieve job listings |
+| `POST` | `/api/posts` | Create a job listing |
+| `POST` | `/api/posts/apply` | Add an application to a job listing |
+| `GET` | `/api/events` | Retrieve events |
+| `POST` | `/api/events` | Create an event |
 
-## Organisation des fichiers
+## Project structure
 
 ```text
 .
 ├── backend/BackendStartItUp/
-│   ├── controllers/         # Traitement des requêtes API
-│   ├── models/              # Schémas MongoDB : utilisateur, offre, événement
-│   ├── routes/              # Routes REST
-│   ├── app.js               # Configuration et démarrage du serveur
-│   └── .env.example         # Modèle de configuration local
+│   ├── controllers/         # API request handlers
+│   ├── models/              # MongoDB schemas for users, jobs, and events
+│   ├── routes/              # REST API routes
+│   ├── app.js               # Server configuration and startup
+│   └── .env.example         # Local configuration template
 └── frontend/
-    ├── public/              # Page HTML et ressources publiques
+    ├── public/              # HTML page and public assets
     └── src/
-        ├── pages/           # Pages et vues de l’application
-        ├── styles/          # Styles CSS
-        └── assets/          # Images et polices
+        ├── pages/           # App pages and views
+        ├── styles/          # CSS styles
+        └── assets/          # Images and fonts
 ```
 
-## État actuel
+## Current status
 
-Les comptes, les offres et les événements sont reliés à l’API et à MongoDB. Certaines interactions restent toutefois des prototypes côté interface : le formulaire de participation à un événement ne transmet pas encore les inscriptions au serveur, et le formulaire de candidature ne téléverse ni ne conserve encore le CV. La création d’offre utilise actuellement un identifiant de créateur défini dans le frontend. L’API autorise les requêtes CORS depuis toutes les origines par défaut.
+User accounts, job listings, and events are connected to the API and MongoDB. Some interactions are still frontend prototypes: event registrations are not sent to the server, and the job application form does not upload or store the selected CV. Job creation currently uses a creator ID defined in the frontend. The API allows requests from all origins by default.
 
-Avant un déploiement public, il faudra notamment relier ces formulaires à l’API, protéger les routes de création et de candidature par authentification, configurer les origines CORS autorisées et définir des secrets de production.
+Before a public deployment, connect these forms to the API, protect job creation and application routes with authentication, restrict allowed CORS origins, and set production secrets.
 
-## Licence
+## License
 
-Aucune licence n’est encore définie pour ce projet.
+No license has been defined for this project yet.
