@@ -19,3 +19,5 @@ yarn-debug.log*
 
 # Archives copied alongside source
 *.zip
+
+/.nested-git-backup/

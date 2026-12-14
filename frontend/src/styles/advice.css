@@ -1,0 +1,142 @@
+/* Style global */
+.Advice {
+  padding: 20px;
+  line-height: 1.6;
+  color: #333;
+}
+
+.advice-header {
+  background-image: url('../assets/images/careeradvice (2).jpg');
+  background-size: cover; /* L'image couvrira tout l'espace */
+  background-position: center; /* Centrer l'image */
+   /* Hauteur de la moitié de la page */
+  color: white; /* Assurez-vous que le texte est visible */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  
+  padding: 20px;
+  width:1550px;
+
+  height:650px;
+  margin-top: -170px;
+  margin-left: -80px;
+  
+}
+
+
+.advice-header h1 {
+  font-size: 2rem;
+  color: #212E53;
+}
+
+.advice-section {
+  margin-top: 200px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Style des boxes */
+.advice-box {
+  position: relative;
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.advice-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Icone dans chaque box */
+.advice-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Pseudo-éléments dynamiques */
+.advice-box::before,
+.advice-box::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  background: rgb(5, 134, 219);
+  opacity: 0.1;
+  transition: all 0.3s ease;
+}
+
+/* Effet dynamique */
+.advice-box::before {
+  top: 0;
+  left: -50px;
+  width: 100px;
+  height: 100%;
+  transform: rotate(45deg);
+}
+
+.advice-box::after {
+  bottom: 0;
+  right: -50px;
+  width: 100px;
+  height: 100%;
+  transform: rotate(-45deg);
+}
+
+.advice-box:hover::before,
+.advice-box:hover::after {
+  opacity: 0.2;
+  transform: scale(1.1) rotate(45deg);
+}
+
+/* Style des titres */
+.advice-box h3 {
+  color: #333;
+  margin: 10px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Texte dans les boxes */
+.advice-box p,
+.advice-box ul {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer */
+.advice-footer {
+  text-align: center;
+  margin-top: 100px;
+  margin-bottom:100px;
+}
+
+.advice-footer h3 {
+  color: #212E53;
+  font-size: 30px;
+}
+
+.advice-footer p {
+  color: #666;
+}
+
+
+.Advice header p{
+  font-size: 90px;
+  font-weight: 200;
+  font-weight: bold;
+  color: white;
+  margin-left: -900px;
+  padding-top: 150px;
+ 
+
+
+
+}
